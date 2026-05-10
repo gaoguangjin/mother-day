@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>母亲节荣誉证书 | 黄粱梦录</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0806;
+    --card: rgba(30,18,10,0.9);
+    --card-border: rgba(201,149,60,0.12);
+    --gold: #c9953c;
+    --gold-l: #e8c675;
+    --gold-d: #8a6420;
+    --cream: #fdf6e8;
+    --burg: #7a1f3d;
+    --burg-l: #a83255;
+    --txt: #f0e6d8;
+    --txt-m: #9a8a78;
+    --txt-d: #6b5344;
+    --dark: #2c1810;
+    --green: #07c160;
+    --green-dark: #06ad56;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    min-height:100vh;
+    background:var(--bg);
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(201,149,60,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 20% 50%, rgba(122,31,61,0.08) 0%, transparent 40%),
+      radial-gradient(ellipse at 80% 80%, rgba(201,149,60,0.04) 0%, transparent 40%);
+    font-family:'Noto Serif SC','Songti SC',serif;
+    color:var(--txt); overflow-x:hidden;
+  }
+
+  /* === Petals === */
+  .petal { position:fixed; pointer-events:none; z-index:0; opacity:0; animation:fp linear infinite; }
+  @keyframes fp {
+    0%{opacity:0;transform:translateY(-30px) rotate(0) translateX(0)}
+    10%{opacity:.4} 90%{opacity:.4}
+    100%{opacity:0;transform:translateY(100vh) rotate(360deg) translateX(60px)}
+  }
+  .petal:nth-child(1){left:7%;animation-duration:9s}
+  .petal:nth-child(2){left:24%;animation-duration:11s;animation-delay:2s}
+  .petal:nth-child(3){left:48%;animation-duration:10s;animation-delay:5s}
+  .petal:nth-child(4){left:70%;animation-duration:12s;animation-delay:1s}
+  .petal:nth-child(5){left:91%;animation-duration:9.5s;animation-delay:3s}
+
+  .page { position:relative; z-index:1; max-width:500px; margin:0 auto; padding:0 18px; }
+
+  /* === Top === */
+  .top-bar { text-align:center; padding:42px 0 8px; animation:fadeIn .8s ease both; }
+  .brand-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(7,193,96,0.08);
+    border:1px solid rgba(7,193,96,0.3);
+    border-radius:24px; padding:6px 20px;
+  }
+  .wechat-dot { width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;box-shadow:0 0 6px rgba(7,193,96,0.4); }
+  .brand-badge span { font-family:'Ma Shan Zheng',cursive;font-size:15px;color:var(--gold-l);letter-spacing:4px; }
+
+  /* === Hero === */
+  .hero { text-align:center; padding:22px 0 18px; animation:slideUp .8s .1s ease both; }
+  .hero h1 { font-family:'Ma Shan Zheng',cursive;font-size:34px;color:var(--cream);line-height:1.4;margin-bottom:8px; }
+  .hero h1 em { font-style:normal;background:linear-gradient(135deg,var(--gold),var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+  .hero .sub { font-size:13px;color:var(--txt-m);letter-spacing:2px;line-height:1.8; }
+
+  /* === Lock State === */
+  .locked-section {
+    position:relative;
+    filter:blur(0);
+  }
+  .locked-section.is-locked .lock-overlay { display:flex; }
+  .locked-section.is-locked .lock-inner {
+    filter:blur(6px); pointer-events:none; user-select:none;
+  }
+
+  .lock-overlay {
+    display:none;
+    position:absolute; inset:0; z-index:100;
+    align-items:center; justify-content:center;
+    background:rgba(14,8,6,0.65);
+    border-radius:14px;
+    backdrop-filter:blur(4px);
+  }
+
+  .lock-box {
+    text-align:center; padding:30px 20px;
+  }
+  .lock-icon {
+    width:52px;height:52px;margin:0 auto 14px;
+    border:2.5px solid var(--gold);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    animation:breathe 2.5s ease-in-out infinite;
+  }
+  @keyframes breathe { 0%,100%{transform:scale(1);opacity:.8} 50%{transform:scale(1.08);opacity:1} }
+  .lock-icon svg { width:24px;height:24px; }
+
+  .lock-box h3 {
+    font-family:'Ma Shan Zheng',cursive;font-size:22px;
+    color:var(--gold-l);margin-bottom:10px;
+  }
+  .lock-box p {
+    font-size:13px;color:var(--txt-m);line-height:1.8;
+    margin-bottom:16px;letter-spacing:1px;
+  }
+  .lock-box p strong { color:var(--gold);font-weight:600; }
+
+  .unlock-btn {
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(135deg,var(--green),var(--green-dark));
+    border:none;border-radius:26px;padding:14px 38px;
+    font-family:'Noto Serif SC',serif;font-size:15px;
+    color:#fff;cursor:pointer;letter-spacing:4px;
+    box-shadow:0 6px 24px rgba(7,193,96,0.3);
+    transition:transform .2s;touch-action:manipulation;
+  }
+  .unlock-btn:active { transform:scale(.96); }
+  .unlock-btn svg { width:18px;height:18px; }
+
+  /* === Form === */
+  .form-section { margin-bottom:20px; animation:slideUp .8s .35s ease both; }
+  .form-card {
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:14px;padding:20px 16px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 8px 40px rgba(0,0,0,0.3);
+  }
+  .form-group { margin-bottom:14px; }
+  .form-group:last-child { margin-bottom:0; }
+  .form-group label {
+    display:flex;align-items:center;gap:6px;
+    font-size:12px;color:var(--gold-l);
+    margin-bottom:6px;letter-spacing:3px;
+  }
+  .form-group .li { width:16px;height:16px;flex-shrink:0;opacity:.7; }
+  .form-group input,.form-group textarea {
+    width:100%;
+    background:rgba(253,246,232,0.06);
+    border:1px solid rgba(201,149,60,0.25);
+    border-radius:8px;padding:10px 14px;
+    font-family:'Noto Serif SC','Songti SC',serif;
+    font-size:15px;color:var(--txt);
+    outline:none;transition:border-color .3s,box-shadow .3s;
+    touch-action:manipulation;
+  }
+  .form-group input:focus,.form-group textarea:focus { border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,149,60,0.1); }
+  .form-group input::placeholder,.form-group textarea::placeholder { color:rgba(154,138,120,.5); }
+  .form-group textarea { resize:none;height:68px;line-height:1.6; }
+
+  .preset-row { display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px; }
+  .preset-btn {
+    background:transparent;border:1px solid rgba(201,149,60,0.35);
+    border-radius:20px;padding:5px 13px;
+    font-family:'Noto Serif SC',serif;font-size:12px;
+    color:var(--gold-l);cursor:pointer;transition:all .2s;
+    touch-action:manipulation;white-space:nowrap;
+  }
+  .preset-btn:active { background:rgba(201,149,60,0.15);border-color:var(--gold); }
+
+  /* === Preview === */
+  .preview-section { margin-bottom:14px; animation:slideUp .8s .45s ease both; }
+  .preview-label { text-align:center;font-size:12px;color:var(--txt-m);letter-spacing:4px;margin-bottom:14px; }
+  .certificate-wrapper {
+    position:relative;max-width:375px;margin:0 auto;
+    overflow:hidden;border-radius:4px;
+    box-shadow:0 15px 50px rgba(0,0,0,0.5);
+  }
+
+  /* === Certificate === */
+  .certificate { width:750px;height:1000px;position:relative;background:var(--cream);transform-origin:top left; }
+  .cert-pat { position:absolute;inset:0;opacity:.025;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9953c'%3E%3Cpath d='M30 5c2 8 8 14 16 16-8 2-14 8-16 16-2-8-8-14-16-16 8-2 14-8 16-16z'/%3E%3C/g%3E%3C/svg%3E"); }
+  .cert-wm { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-25deg);font-family:'Ma Shan Zheng',cursive;font-size:100px;color:rgba(201,149,60,.035);white-space:nowrap;pointer-events:none; }
+  .cert-bo { position:absolute;inset:14px;border:2.5px solid var(--gold);pointer-events:none; }
+  .cert-bi { position:absolute;inset:20px;border:1px solid var(--gold-l);pointer-events:none; }
+  .cert-cr { position:absolute;width:52px;height:52px;pointer-events:none; }
+  .cert-cr svg{width:100%;height:100%}
+  .c-tl{top:22px;left:22px}.c-tr{top:22px;right:22px;transform:scaleX(-1)}.c-bl{bottom:22px;left:22px;transform:scaleY(-1)}.c-br{bottom:22px;right:22px;transform:scale(-1)}
+
+  .cert-body { position:relative;z-index:1;padding:55px;text-align:center;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center; }
+  .cert-ft{margin-bottom:14px} .cert-ft svg{width:180px;height:32px}
+  .cert-en{font-family:'ZCOOL XiaoWei',Georgia,serif;font-size:12px;letter-spacing:5px;color:var(--gold-d);margin-bottom:6px}
+  .cert-tt{font-family:'Ma Shan Zheng',cursive;font-size:52px;color:var(--burg);line-height:1.2;margin-bottom:4px}
+  .cert-st{font-family:'ZCOOL XiaoWei',serif;font-size:14px;color:var(--gold);letter-spacing:6px;margin-bottom:24px}
+  .cert-dv{display:flex;align-items:center;justify-content:center;gap:12px;width:300px;margin-bottom:24px}
+  .cert-dl{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+  .cert-dd{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+  .cert-tl2{font-size:14px;color:#6b5344;margin-bottom:10px}
+  .cert-nm{font-family:'Ma Shan Zheng',cursive;font-size:44px;color:var(--burg);margin-bottom:4px;position:relative;display:inline-block;max-width:100%}
+  .cert-nm::after{content:'';position:absolute;bottom:-3px;left:-10px;right:-10px;height:2px;background:linear-gradient(to right,transparent,var(--gold-l),transparent)}
+  .cert-bls{margin:28px 0}
+  .cert-bm{font-family:'Ma Shan Zheng',cursive;font-size:28px;color:var(--dark);line-height:1.6;margin-bottom:6px}
+  .cert-bs{font-family:'Noto Serif SC',serif;font-size:14px;color:#6b5344;letter-spacing:2px;line-height:1.6;min-height:1em}
+  .cert-dt{font-size:13px;color:#6b5344;letter-spacing:2px;margin-bottom:30px}
+  .cert-ft2{display:flex;justify-content:space-between;align-items:flex-end;width:100%;padding:0 30px}
+  .cert-stp{width:78px;height:78px;border:2.5px solid var(--burg-l);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;transform:rotate(-8deg);opacity:.6}
+  .cert-stp span{font-family:'Ma Shan Zheng',cursive;font-size:16px;color:var(--burg-l);text-align:center;line-height:1.3}
+  .cert-stp::after{content:'';position:absolute;inset:4px;border:1px solid var(--burg-l);border-radius:50%}
+  .cert-sg{text-align:center}
+  .cert-sl{width:120px;height:1px;background:var(--gold-d);margin:0 auto 8px}
+  .cert-sn{font-size:12px;color:#6b5344;letter-spacing:3px}
+  .cert-fb{margin-top:22px} .cert-fb svg{width:140px;height:28px}
+  .cert-brand{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:'Noto Serif SC',serif;font-size:10px;color:rgba(201,149,60,.18);letter-spacing:5px;white-space:nowrap}
+
+  /* === Gen Btn === */
+  .gen-sec{text-align:center;padding:8px 0 14px;animation:slideUp .8s .55s ease both}
+  .gen-btn{
+    background:linear-gradient(135deg,var(--burg),var(--burg-l));
+    border:none;border-radius:28px;padding:14px 44px;
+    font-family:'Noto Serif SC',serif;font-size:15px;
+    color:var(--cream);cursor:pointer;letter-spacing:4px;
+    transition:transform .2s,box-shadow .2s;
+    box-shadow:0 6px 24px rgba(122,31,61,.35);touch-action:manipulation;
+  }
+  .gen-btn:active{transform:scale(.97)}
+  .gen-btn:disabled{opacity:.6;cursor:default;transform:none}
+  .gen-tip{font-size:11px;color:var(--txt-m);margin-top:10px;letter-spacing:1px}
+
+  /* === Bottom CTA === */
+  .cta-sec { text-align:center;padding:28px 0 12px;animation:slideUp .8s .6s ease both; }
+  .cta-card {
+    background:linear-gradient(135deg,rgba(7,193,96,0.06),rgba(201,149,60,0.04));
+    border:1px solid rgba(7,193,96,0.15);
+    border-radius:14px;padding:22px 16px;
+  }
+  .cta-card .cta-title {
+    font-family:'Ma Shan Zheng',cursive;
+    font-size:20px;color:var(--gold-l);margin-bottom:6px;
+  }
+  .cta-card .cta-desc {
+    font-size:13px;color:var(--txt-m);letter-spacing:1px;line-height:1.8;
+  }
+  .cta-card .cta-desc strong { color:var(--gold);font-weight:600; }
+  .cta-qr-area { margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:8px; }
+  .cta-qr {
+    width:110px;height:110px;background:var(--cream);
+    border-radius:10px;padding:8px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 20px rgba(0,0,0,.3);
+  }
+  .cta-qr .qr-ph {
+    width:94px;height:94px;
+    border:2px dashed rgba(122,31,61,.3);border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;color:var(--txt-d);text-align:center;
+    line-height:1.4;padding:6px;
+  }
+  .cta-qr-label { font-size:13px;color:var(--gold);letter-spacing:3px; }
+  .cta-qr-sub { font-size:11px;color:var(--txt-m);letter-spacing:1px; }
+
+  /* === Footer === */
+  footer { text-align:center;padding:28px 0 48px;border-top:1px solid rgba(201,149,60,.08);animation:slideUp .8s .7s ease both; }
+  footer .f-brand{font-family:'Ma Shan Zheng',cursive;font-size:18px;color:var(--gold);letter-spacing:4px;margin-bottom:4px}
+  footer p{font-size:11px;color:var(--txt-m);letter-spacing:2px;line-height:1.8}
+
+  /* === Modal === */
+  .modal{
+    position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10000;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:20px;gap:12px;
+    opacity:0;pointer-events:none;transition:opacity .35s ease;
+  }
+  .modal.show{opacity:1;pointer-events:auto}
+  .modal-hint{font-size:14px;color:var(--gold-l);letter-spacing:3px;animation:pulse 2s ease infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+  .modal-img{max-width:92%;max-height:62vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  .modal-cta-box{
+    background:rgba(7,193,96,.06);border:1px solid rgba(7,193,96,.2);
+    border-radius:10px;padding:10px 16px;text-align:center;max-width:92%;
+  }
+  .modal-cta-box p{font-size:13px;color:var(--gold-l);letter-spacing:1px;line-height:1.7}
+  .modal-cta-box .mc-sub{font-size:11px;color:var(--txt-m);margin-top:3px}
+  .modal-btns{display:flex;gap:10px;margin-top:4px}
+  .m-btn{
+    background:transparent;border-radius:20px;padding:8px 24px;
+    font-family:'Noto Serif SC',serif;font-size:14px;cursor:pointer;letter-spacing:3px;touch-action:manipulation;transition:border-color .3s;
+  }
+  .m-dl{border:1px solid rgba(201,149,60,.5);color:var(--gold-l)}
+  .m-cl{border:1px solid rgba(154,138,120,.3);color:var(--txt-m)}
+
+  /* === Share Guide Overlay === */
+  .share-guide {
+    position:fixed;inset:0;z-index:10001;
+    background:rgba(0,0,0,.92);
+    display:none;flex-direction:column;
+    align-items:center;padding-top:50px;
+    animation:fadeIn .3s ease;
+  }
+  .share-guide.active { display:flex; }
+
+  .sg-arrow {
+    position:absolute;top:8px;right:48px;
+    animation:arrowBounce 1.2s ease infinite;
+  }
+  @keyframes arrowBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+  .sg-title {
+    font-family:'Ma Shan Zheng',cursive;font-size:26px;
+    color:var(--gold-l);margin-top:28px;margin-bottom:16px;
+    letter-spacing:4px;
+  }
+  .sg-desc {
+    font-size:14px;color:var(--txt);line-height:2;
+    text-align:center;letter-spacing:2px;margin-bottom:6px;
+  }
+  .sg-desc strong { color:var(--gold); }
+  .sg-steps {
+    display:flex;gap:28px;margin:18px 0 24px;
+  }
+  .sg-step {
+    text-align:center;
+    opacity:0;animation:slideUp .5s ease forwards;
+  }
+  .sg-step:nth-child(1){animation-delay:.2s}
+  .sg-step:nth-child(2){animation-delay:.5s}
+  .sg-step:nth-child(3){animation-delay:.8s}
+  .sg-step .sg-num {
+    width:38px;height:38px;line-height:38px;
+    border:2px solid var(--gold);border-radius:50%;
+    margin:0 auto 8px;font-family:'Ma Shan Zheng',cursive;
+    font-size:20px;color:var(--gold);
+  }
+  .sg-step .sg-txt { font-size:12px;color:var(--txt-m);letter-spacing:1px; }
+
+  .sg-confirm-btn {
+    background:linear-gradient(135deg,var(--green),var(--green-dark));
+    border:none;border-radius:26px;padding:14px 48px;
+    font-family:'Noto Serif SC',serif;font-size:15px;
+    color:#fff;cursor:pointer;letter-spacing:4px;
+    box-shadow:0 6px 24px rgba(7,193,96,.3);
+    transition:transform .2s;touch-action:manipulation;
+    margin-top:8px;
+  }
+  .sg-confirm-btn:active { transform:scale(.96); }
+
+  .sg-cancel {
+    background:none;border:none;
+    font-family:'Noto Serif SC',serif;font-size:13px;
+    color:var(--txt-m);cursor:pointer;margin-top:16px;
+    letter-spacing:2px;touch-action:manipulation;
+  }
+
+  .sg-tip {
+    position:absolute;bottom:40px;
+    font-size:11px;color:rgba(255,255,255,.25);letter-spacing:1px;
+  }
+
+  /* === Toast === */
+  .toast {
+    position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);
+    background:rgba(0,0,0,.85);color:var(--cream);
+    padding:14px 28px;border-radius:10px;
+    font-size:14px;letter-spacing:2px;z-index:10002;
+    opacity:0;pointer-events:none;transition:opacity .3s;
+  }
+  .toast.show { opacity:1; }
+
+  /* === Animations === */
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+  @media(min-width:768px){.page{max-width:480px}.hero h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<svg class="petal" width="16" height="20" viewBox="0 0 16 20"><path d="M8 0C11 5 16 10 8 20 0 10 5 5 8 0Z" fill="#e8c675" opacity=".5"/></svg>
+<svg class="petal" width="14" height="18" viewBox="0 0 16 20"><path d="M8 0C11 5 16 10 8 20 0 10 5 5 8 0Z" fill="#c9953c" opacity=".4"/></svg>
+<svg class="petal" width="18" height="22" viewBox="0 0 16 20"><path d="M8 0C11 5 16 10 8 20 0 10 5 5 8 0Z" fill="#a83255" opacity=".3"/></svg>
+<svg class="petal" width="12" height="16" viewBox="0 0 16 20"><path d="M8 0C11 5 16 10 8 20 0 10 5 5 8 0Z" fill="#e8c675" opacity=".4"/></svg>
+<svg class="petal" width="15" height="19" viewBox="0 0 16 20"><path d="M8 0C11 5 16 10 8 20 0 10 5 5 8 0Z" fill="#c9953c" opacity=".35"/></svg>
+
+<div class="page">
+
+  <!-- Top -->
+  <div class="top-bar">
+    <div class="brand-badge">
+      <span class="wechat-dot"></span>
+      <span>微信公众号 · 黄粱梦录</span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>给妈妈颁发一份<br><em>母亲节荣誉证书</em></h1>
+    <p class="sub">黄粱梦录 · 母亲节特别企划</p>
+  </section>
+
+  <!-- ====== Locked Section ====== -->
+  <div class="locked-section is-locked" id="lockedSection">
+
+    <!-- Lock Overlay -->
+    <div class="lock-overlay" id="lockOverlay">
+      <div class="lock-box">
+        <div class="lock-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="10" width="14" height="11" rx="2" stroke="#c9953c" stroke-width="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#c9953c" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="16" r="1.5" fill="#c9953c"/>
+          </svg>
+        </div>
+        <h3>分享后解锁此功能</h3>
+        <p>
+          将本页面<strong>转发至朋友圈</strong><br>
+          即可免费使用证书生成器
+        </p>
+        <button class="unlock-btn" id="unlockBtn">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M15 14a2.5 2.5 0 0 1 1.5.5l-6-3a2.5 2.5 0 0 1 0 1.5l6 3A2.5 2.5 0 1 1 15 18a2.5 2.5 0 0 1-2-1.08l-6 3a2.5 2.5 0 1 1-.5-1.34l6-3a2.5 2.5 0 0 1 0-1.56l-6-3A2.5 2.5 0 1 1 7.5 7a2.5 2.5 0 0 1 2 1.08l6-3A2.5 2.5 0 1 1 17 5.5a2.5 2.5 0 0 1-1.5.5L15 14z" fill="#fff"/>
+          </svg>
+          立即分享 · 解锁
+        </button>
+      </div>
+    </div>
+
+    <div class="lock-inner">
+
+      <!-- Form -->
+      <section class="form-section">
+        <div class="form-card">
+          <div class="form-group">
+            <label>
+              <svg class="li" viewBox="0 0 16 16" fill="none"><path d="M8 2C6.34 2 5 3.34 5 5s1.34 3 3 3 3-1.34 3-3S9.66 2 8 2zM2 13c0-2.67 5.33-4 6-4s6 1.33 6 4v1H2v-1z" fill="var(--gold-l)"/></svg>
+              授予
+            </label>
+            <input type="text" id="inpR" placeholder="例如：妈妈、母亲、姜女士" maxlength="12">
+          </div>
+          <div class="form-group">
+            <label>
+              <svg class="li" viewBox="0 0 16 16" fill="none"><path d="M6 4h8v1H6zM6 7h8v1H6zM6 10h5v1H6zM3 4.5L1.5 6 3 7.5 4.5 6 3 4.5zM3 7.5L1.5 9 3 10.5 4.5 9 3 7.5z" fill="var(--gold-l)"/></svg>
+              颁发人
+            </label>
+            <input type="text" id="inpS" placeholder="例如：小高、永远爱您的女儿" maxlength="15">
+          </div>
+          <div class="form-group">
+            <label>
+              <svg class="li" viewBox="0 0 16 16" fill="none"><path d="M8 14.5C4.96 12.5 1 9.53 1 6.5 1 3.74 3.24 1.5 6 1.5c1.24 0 2.37.53 3.14 1.36L8 4l-.86-1.14C7.37 2.03 8.5 1.5 9.76 1.5 12.24 1.5 15 3.74 15 6.5c0 3.03-3.96 6-7 8z" fill="var(--gold-l)"/></svg>
+              祝福语
+            </label>
+            <div class="preset-row">
+              <button class="preset-btn" data-main="母后千岁千岁千千岁" data-sub="愿岁月不败美人，愿母后笑靥常开">千岁千岁</button>
+              <button class="preset-btn" data-main="感谢您赐予我生命" data-sub="用无尽的爱伴我成长，妈妈辛苦了">妈妈辛苦了</button>
+              <button class="preset-btn" data-main="您是世界上最美的人" data-sub="永远爱您，母亲节快乐">最美的人</button>
+              <button class="preset-btn" data-main="愿时光慢些走" data-sub="让我陪您看更多的日出与黄昏">时光慢走</button>
+            </div>
+            <textarea id="inpB" placeholder="输入祝福语（换行可添加副标题）" maxlength="60"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preview -->
+      <section class="preview-section">
+        <div class="preview-label">— 证 书 预 览 —</div>
+        <div class="certificate-wrapper" id="wrap">
+          <div class="certificate" id="cert">
+            <div class="cert-pat"></div>
+            <div class="cert-wm">黄粱梦录</div>
+            <div class="cert-bo"></div>
+            <div class="cert-bi"></div>
+            <div class="cert-cr c-tl"><svg viewBox="0 0 52 52" fill="none"><path d="M4 24Q4 4 24 4" stroke="#c9953c" stroke-width="2"/><path d="M7 27Q7 7 27 7" stroke="#e8c675" stroke-width=".7"/><circle cx="6" cy="6" r="2.5" fill="#c9953c"/><path d="M14 2Q21 6 17 13" stroke="#c9953c" stroke-width=".6" fill="none"/><path d="M2 14Q6 21 13 17" stroke="#c9953c" stroke-width=".6" fill="none"/></svg></div>
+            <div class="cert-cr c-tr"><svg viewBox="0 0 52 52" fill="none"><path d="M4 24Q4 4 24 4" stroke="#c9953c" stroke-width="2"/><path d="M7 27Q7 7 27 7" stroke="#e8c675" stroke-width=".7"/><circle cx="6" cy="6" r="2.5" fill="#c9953c"/><path d="M14 2Q21 6 17 13" stroke="#c9953c" stroke-width=".6" fill="none"/><path d="M2 14Q6 21 13 17" stroke="#c9953c" stroke-width=".6" fill="none"/></svg></div>
+            <div class="cert-cr c-bl"><svg viewBox="0 0 52 52" fill="none"><path d="M4 24Q4 4 24 4" stroke="#c9953c" stroke-width="2"/><path d="M7 27Q7 7 27 7" stroke="#e8c675" stroke-width=".7"/><circle cx="6" cy="6" r="2.5" fill="#c9953c"/><path d="M14 2Q21 6 17 13" stroke="#c9953c" stroke-width=".6" fill="none"/><path d="M2 14Q6 21 13 17" stroke="#c9953c" stroke-width=".6" fill="none"/></svg></div>
+            <div class="cert-cr c-br"><svg viewBox="0 0 52 52" fill="none"><path d="M4 24Q4 4 24 4" stroke="#c9953c" stroke-width="2"/><path d="M7 27Q7 7 27 7" stroke="#e8c675" stroke-width=".7"/><circle cx="6" cy="6" r="2.5" fill="#c9953c"/><path d="M14 2Q21 6 17 13" stroke="#c9953c" stroke-width=".6" fill="none"/><path d="M2 14Q6 21 13 17" stroke="#c9953c" stroke-width=".6" fill="none"/></svg></div>
+            <div class="cert-body">
+              <div class="cert-ft"><svg viewBox="0 0 180 32" fill="none"><path d="M10 16Q45 8 90 16Q135 8 170 16" stroke="#c9953c" stroke-width=".8"/><path d="M20 18Q50 11 90 18Q130 11 160 18" stroke="#e8c675" stroke-width=".5"/><circle cx="45" cy="13" r="2" fill="#a83255" opacity=".45"/><circle cx="90" cy="11" r="2.5" fill="#c9953c" opacity=".5"/><circle cx="135" cy="13" r="2" fill="#a83255" opacity=".45"/></svg></div>
+              <div class="cert-en">CERTIFICATE OF HONOR</div>
+              <h1 class="cert-tt">荣 誉 证 书</h1>
+              <div class="cert-st">— 母亲节特别致敬 —</div>
+              <div class="cert-dv"><span class="cert-dl"></span><span class="cert-dd"></span><span class="cert-dl"></span></div>
+              <div class="cert-tl2">谨以此证授予</div>
+              <div class="cert-nm" id="dR">亲爱的妈妈</div>
+              <div class="cert-bls">
+                <div class="cert-bm" id="dBM">母后千岁千岁千千岁</div>
+                <div class="cert-bs" id="dBS">愿岁月不败美人，愿母后笑靥常开</div>
+              </div>
+              <div class="cert-dt">二〇二五年 · 五月 · 母亲节</div>
+              <div class="cert-ft2">
+                <div class="cert-stp"><span>母爱<br>永恒</span></div>
+                <div class="cert-sg"><div class="cert-sl"></div><div class="cert-sn" id="dS">永远爱您的孩子</div></div>
+              </div>
+              <div class="cert-fb"><svg viewBox="0 0 140 28" fill="none"><path d="M10 14Q35 6 70 14Q105 6 130 14" stroke="#c9953c" stroke-width=".7"/><path d="M20 16Q42 9 70 16Q98 9 120 16" stroke="#e8c675" stroke-width=".4"/><circle cx="70" cy="11" r="1.8" fill="#a83255" opacity=".4"/></svg></div>
+            </div>
+            <div class="cert-brand">— 黄粱梦录 公众号 —</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Generate -->
+      <section class="gen-sec">
+        <button class="gen-btn" id="genBtn">生成祝福图片</button>
+        <p class="gen-tip">生成后长按图片保存至相册</p>
+      </section>
+
+    </div><!-- /lock-inner -->
+  </div><!-- /locked-section -->
+
+  <!-- Bottom CTA -->
+  <section class="cta-sec">
+    <div class="cta-card">
+      <div class="cta-title">关注「黄粱梦录」</div>
+      <p class="cta-desc">
+        更多节日祝福模板 · 浪漫文案 · 生活随笔<br>
+        <strong>长按识别二维码 · 关注不迷路</strong>
+      </p>
+      <div class="cta-qr-area">
+        <div class="cta-qr">
+          <div class="qr-ph">
+            <!-- 替换为你的公众号二维码图片 -->
+            <!-- <img src="你的二维码地址.png" style="width:100%;height:100%;object-fit:contain;border-radius:4px"> -->
+            公众号<br>二维码
+          </div>
+        </div>
+        <div class="cta-qr-label">长按识别 · 黄粱梦录</div>
+        <div class="cta-qr-sub">微信搜索「黄粱梦录」也可关注</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-brand">黄粱梦录</div>
+    <p>微信公众号 · 用心记录每一刻温暖</p>
+  </footer>
+</div>
+
+<!-- Share Guide -->
+<div class="share-guide" id="shareGuide">
+  <svg class="sg-arrow" width="60" height="90" viewBox="0 0 60 90" fill="none">
+    <path d="M30 0V70M30 70L12 52M30 70L48 52" stroke="#c9953c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 30 35)"/>
+    <path d="M10 78C10 78 20 90 30 86C40 82 48 78 48 78" stroke="rgba(201,149,60,.4)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  </svg>
+
+  <div class="sg-title">分享至朋友圈</div>
+  <div class="sg-desc">
+    点击右上角 <strong>···</strong> 按钮<br>
+    选择 <strong>「发送给朋友」</strong> 或 <strong>「分享到朋友圈」</strong>
+  </div>
+
+  <div class="sg-steps">
+    <div class="sg-step">
+      <div class="sg-num">1</div>
+      <div class="sg-txt">点右上角 ···</div>
+    </div>
+    <div class="sg-step">
+      <div class="sg-num">2</div>
+      <div class="sg-txt">转发/朋友圈</div>
+    </div>
+    <div class="sg-step">
+      <div class="sg-num">3</div>
+      <div class="sg-txt">返回此页面</div>
+    </div>
+  </div>
+
+  <button class="sg-confirm-btn" id="sgConfirm">我已完成分享</button>
+  <button class="sg-cancel" id="sgCancel">取消</button>
+
+  <div class="sg-tip">分享是一种美德 · 感谢你的传递</div>
+</div>
+
+<!-- Result Modal -->
+<div class="modal" id="modal">
+  <div class="modal-hint">长按图片保存至相册</div>
+  <img class="modal-img" id="modalImg" />
+  <div class="modal-cta-box">
+    <p>保存图片 → 打开朋友圈 → 选中此图 → 发布</p>
+    <p class="mc-sub">让好友也能为妈妈制作专属证书 · 关注「黄粱梦录」</p>
+  </div>
+  <div class="modal-btns">
+    <button class="m-btn m-dl" id="mDl">下载图片</button>
+    <button class="m-btn m-cl" id="mCl">关闭</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var iR=$('inpR'),iS=$('inpS'),iB=$('inpB');
+  var dR=$('dR'),dS=$('dS'),dBM=$('dBM'),dBS=$('dBS');
+  var wrap=$('wrap'),cert=$('cert'),genBtn=$('genBtn'),modal=$('modal'),mImg=$('modalImg');
+  var locked=$('lockedSection'),lockOverlay=$('lockOverlay');
+  var shareGuide=$('shareGuide'),toast=$('toast');
+
+  var DR='亲爱的妈妈',DS='永远爱您的孩子',DBM='母后千岁千岁千千岁',DBS='愿岁月不败美人，愿母后笑靥常开';
+  var STORAGE_KEY='hlmz_shared';
+
+  // === Toast ===
+  function showToast(msg,dur){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    setTimeout(function(){toast.classList.remove('show')},dur||2000);
+  }
+
+  // === Check unlock ===
+  function isUnlocked(){return localStorage.getItem(STORAGE_KEY)==='1'}
+  function doUnlock(){
+    localStorage.setItem(STORAGE_KEY,'1');
+    locked.classList.remove('is-locked');
+    showToast('解锁成功！快来制作证书吧');
+  }
+
+  if(isUnlocked()){locked.classList.remove('is-locked')}
+
+  // === Unlock Flow ===
+  $('unlockBtn').addEventListener('click',function(){
+    shareGuide.classList.add('active');
+  });
+
+  $('sgCancel').addEventListener('click',function(){
+    shareGuide.classList.remove('active');
+  });
+
+  $('sgConfirm').addEventListener('click',function(){
+    shareGuide.classList.remove('active');
+    doUnlock();
+    // scroll to form
+    setTimeout(function(){
+      locked.scrollIntoView({behavior:'smooth',block:'start'});
+    },300);
+  });
+
+  // === Scale ===
+  function scale(){
+    var w=wrap.offsetWidth,s=w/750;
+    cert.style.transform='scale('+s+')';
+    wrap.style.height=(1000*s)+'px';
+  }
+
+  // === Update ===
+  function update(){
+    var r=iR.value.trim(),s=iS.value.trim(),b=iB.value.trim();
+    dR.textContent=r||DR;
+    dS.textContent=s||DS;
+    if(b){
+      var lines=b.split('\n');
+      dBM.textContent=lines[0]||DBM;
+      if(lines[1]&&lines[1].trim()){dBS.textContent=lines[1].trim();dBS.style.visibility='visible'}
+      else{dBS.textContent='\u00A0';dBS.style.visibility='hidden'}
+    }else{dBM.textContent=DBM;dBS.textContent=DBS;dBS.style.visibility='visible'}
+  }
+
+  // Presets
+  var presets=document.querySelectorAll('.preset-btn');
+  for(var i=0;i<presets.length;i++){
+    presets[i].addEventListener('click',function(){
+      iB.value=this.getAttribute('data-main')+'\n'+this.getAttribute('data-sub');
+      update();
+    });
+  }
+
+  iR.addEventListener('input',update);
+  iS.addEventListener('input',update);
+  iB.addEventListener('input',update);
+
+  // === Generate ===
+  genBtn.addEventListener('click',function(){
+    if(!isUnlocked()){
+      locked.scrollIntoView({behavior:'smooth',block:'center'});
+      showToast('请先分享解锁功能');
+      return;
+    }
+    if(typeof html2canvas==='undefined'){showToast('组件加载中，请稍后');return}
+    genBtn.textContent='生成中...';genBtn.disabled=true;
+    document.fonts.ready.then(function(){
+      var clone=cert.cloneNode(true);
+      clone.style.transform='none';
+      clone.style.position='absolute';
+      clone.style.left='-9999px';
+      clone.style.top='0';
+      document.body.appendChild(clone);
+      setTimeout(function(){
+        html2canvas(clone,{scale:2,useCORS:true,backgroundColor:'#fdf6e8',width:750,height:1000}).then(function(c){
+          document.body.removeChild(clone);
+          mImg.src=c.toDataURL('image/png');
+          modal.classList.add('show');
+          genBtn.textContent='生成祝福图片';genBtn.disabled=false;
+        }).catch(function(){
+          document.body.removeChild(clone);
+          showToast('生成失败，请重试');
+          genBtn.textContent='生成祝福图片';genBtn.disabled=false;
+        });
+      },200);
+    });
+  });
+
+  // Download
+  $('mDl').addEventListener('click',function(){
+    var a=document.createElement('a');
+    a.download='黄粱梦录_母亲节荣誉证书.png';
+    a.href=mImg.src;
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    showToast('图片已保存，请分享至朋友圈');
+  });
+
+  // Close modal
+  $('mCl').addEventListener('click',function(){modal.classList.remove('show')});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('show')});
+
+  // Init
+  scale();
+  window.addEventListener('resize',scale);
+
+  if(typeof html2canvas==='undefined'){
+    genBtn.textContent='组件加载中...';genBtn.disabled=true;
+    var ck=setInterval(function(){
+      if(typeof html2canvas!=='undefined'){
+        genBtn.textContent='生成祝福图片';genBtn.disabled=false;clearInterval(ck);
+      }
+    },500);
+    setTimeout(function(){clearInterval(ck)},15000);
+  }
+})();
+</script>
+</body>
+</html>
